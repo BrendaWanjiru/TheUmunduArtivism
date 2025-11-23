@@ -26,69 +26,77 @@ export default function Impact() {
     },
   ];
 
-  // Duplicate cards to create seamless looping effect
-  const duplicatedImpacts = [...impacts, ...impacts];
+  const container = {
+    show: {
+      transition: {
+        staggerChildren: 1.2,
+        repeat: Infinity,
+        repeatDelay: 2,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 60 },
+    show: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: -60 },
+  };
 
   return (
     <section
       id="impact"
-      className="relative py-24 px-6 md:px-20 bg-gradient-to-br from-[#E6D8C3] via-[#f3e8d1] to-[#E6D8C3] overflow-hidden"
+      className="relative py-24 px-6 md:px-20 overflow-hidden"
+      style={{
+        background: "linear-gradient(135deg, #fffefdff, #EFE1C8, #c7ab74ff, #5e4914ff)", // duller nude/chocolate gradient
+      }}
     >
-      {/* Soft glowing background light */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.5),transparent_70%)] pointer-events-none"></div>
-
-      <h2 className="text-5xl font-extrabold text-[#4b2e2e] text-center mb-6 drop-shadow-md">
+      <h2 className="text-5xl font-extrabold text-center mb-6 tracking-wide text-[#4B2E2E] drop-shadow-md">
         🎭 What We Do
       </h2>
-
-      <p className="text-center text-lg text-[#3E2723] max-w-4xl mx-auto mb-16 leading-relaxed">
+      <p className="text-center text-lg md:text-xl text-[#3F2D21] max-w-4xl mx-auto mb-16 leading-relaxed font-semibold">
         At The Umundu Artivism, we blend creativity with community impact through four main pillars:
       </p>
 
-      {/* Continuous auto-scrolling carousel */}
-      <div className="relative w-full overflow-hidden">
-        <motion.div
-          className="flex gap-10"
-          animate={{
-            x: ["0%", "-50%"], // Move left by half the width (since we duplicated)
-          }}
-          transition={{
-            ease: "linear",
-            duration: 25, // speed of movement
-            repeat: Infinity,
-          }}
-        >
-          {duplicatedImpacts.map((item, idx) => (
-            <div
-              key={idx}
-              className="group relative bg-white rounded-3xl shadow-lg w-[300px] md:w-[280px] lg:w-[300px] p-6 text-center 
-                         flex-shrink-0 hover:scale-105 transition-transform duration-500 ease-out"
-            >
-              {/* Image */}
-              <div className="w-32 h-32 mx-auto rounded-full overflow-hidden mb-6 border-4 border-[#D4A373] shadow-inner">
-                <Image
-                  src={item.img}
-                  alt={item.title}
-                  width={128}
-                  height={128}
-                  className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out"
-                />
-              </div>
-
-              {/* Title */}
-              <h3 className="text-xl font-bold text-[#4b2e2e] mb-3 transition-colors duration-300 group-hover:text-[#D4A373]">
-                {item.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-[#3E2723] leading-relaxed text-sm">{item.desc}</p>
-
-              {/* Glowing border on hover */}
-              <div className="absolute inset-0 rounded-3xl border border-transparent group-hover:border-[#D4A373]/60 group-hover:shadow-[0_0_25px_rgba(212,163,115,0.6)] transition-all duration-700 ease-out pointer-events-none"></div>
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-6"
+      >
+        {impacts.map((item, idx) => (
+          <motion.div
+            key={idx}
+            variants={cardVariants}
+            initial="hidden"
+            animate="show"
+            exit="exit"
+            transition={{
+              duration: 2.5,
+              delay: idx * 1.2,
+              repeat: Infinity,
+              repeatType: "loop",
+              repeatDelay: 4,
+            }}
+            className="relative bg-[#FFF9F0]/95 rounded-3xl p-6 md:p-8 shadow-lg w-full max-w-md text-center flex flex-col items-center"
+          >
+            <div className="w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden mb-4 border-4 border-[#D4A373] shadow-inner">
+              <Image
+                src={item.img}
+                alt={item.title}
+                width={144}
+                height={144}
+                className="object-cover w-full h-full"
+              />
             </div>
-          ))}
-        </motion.div>
-      </div>
+            <h3 className="text-xl md:text-2xl font-bold text-[#4B2E2E] mb-2">
+              {item.title}
+            </h3>
+            <p className="text-[#3F2D21] text-sm md:text-base leading-relaxed">
+              {item.desc}
+            </p>
+          </motion.div>
+        ))}
+      </motion.div>
     </section>
   );
 }

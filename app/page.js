@@ -1,3 +1,7 @@
+"use client";
+
+import dynamic from "next/dynamic";
+
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import MissionVision from "../components/MissionVision";
@@ -12,6 +16,10 @@ import Footer from "../components/Footer";
 import About from "@/components/About";
 import ContactPreview from "@/components/ContactPreview";
 
+// Dynamically import client-only components
+const CoreValues = dynamic(() => import("@/components/CoreValues"), { ssr: false });
+const FoundingBoard = dynamic(() => import("@/components/FoundingBoard"), { ssr: false });
+
 export default function Home() {
   return (
     <main className="overflow-x-hidden">
@@ -19,8 +27,10 @@ export default function Home() {
       <Hero />
       <About />
       <MissionVision />
-      <Action/>
+      <Action />
       <Impact />
+      <CoreValues /> {/* Client-only */}
+      <FoundingBoard /> {/* Client-only */}
       <TalentSearch />
       <Partners />
       <BlogPreview />
